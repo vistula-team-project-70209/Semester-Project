@@ -1,110 +1,170 @@
-# First Java CRUD - REST API Extension
+# Customer Management System - Semester Project
 
-## Student Information
+## Team Members
 
-- Name: Mustafa Asim Bal
-- Student ID: 70209
-- Application version: 1.0.0
+- Mustafa Asim Bal - Student ID: 70209
+- Fortune Chibueze Opara - Student ID: 78453
 
-## Project Description
+University: Vistula University
 
-A Spring Boot customer management application with a REST API
-and a web-based graphical user interface.
+## Project Overview
+
+This project is a web-based Customer Management System
+developed as a semester team project.
+
+It extends our previous First Java CRUD REST API application
+with persistent database storage and improved testing.
+
+## Features
+
+- Create customer records
+- View customer records
+- Update customer information
+- Delete customer records
+- Search customers by name through the REST API
+- Customer statistics
+- Input validation
+- Persistent database storage
+- Automated testing
 
 ## Technologies
 
-- Java 25
+- Java
 - Spring Boot
 - Spring Data JPA
 - H2 Database
-- Maven
 - HTML, CSS and JavaScript
+- Maven
+- Git and GitHub
 
-## Running the Application
+## Architecture
 
-Run the following command:
+The application consists of a web frontend, REST API,
+data access layer and persistent H2 database.
 
-    ./mvnw spring-boot:run
+See [Architecture Documentation](doc/architecture.md).
 
-Open http://localhost:8080 in your browser.
+## Installation and Setup
 
-The application uses an in-memory H2 database.
-Data is reset when the application restarts.
+Requirements:
 
-## REST API Endpoints
+- Compatible Java JDK
+- Git
+
+Clone the repository:
+
+```bash
+git clone https://github.com/vistula-team-project-70209/Semester-Project.git
+cd Semester-Project
+```
+
+Start the application on macOS or Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Open the application:
+
+http://localhost:8080
+
+No external database installation is required.
+
+## REST API
 
 | Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/customers | List all customers |
-| GET | /api/customers/statistics | Current database customer count and contributor student ID |
-| GET | /api/customers/{id} | Find customer by ID |
+|--------|----------|-------------|
+| GET | /api/customers | List customers |
+| GET | /api/customers/{id} | Get customer by ID |
+| GET | /api/customers?name=Test | Search customers |
 | POST | /api/customers | Create customer |
 | PUT | /api/customers/{id} | Update customer |
 | DELETE | /api/customers/{id} | Delete customer |
-| GET | /api/customers?name=John | Filter by name |
-| GET | /api/info | Application information |
+| GET | /api/customers/statistics | Customer statistics |
 
-## Example Requests
+### Example Request
 
-List customers:
-
-    curl -i http://localhost:8080/api/customers
-
-Create a customer:
-
-    curl -i -X POST http://localhost:8080/api/customers \
-    -H "Content-Type: application/json" \
-    -d '{"name":"John Smith","email":"john@example.com"}'
-
-Update a customer:
-
-    curl -i -X PUT http://localhost:8080/api/customers/1 \
-    -H "Content-Type: application/json" \
-    -d '{"name":"John Updated","email":"updated@example.com"}'
-
-Filter customers:
-
-    curl -i "http://localhost:8080/api/customers?name=John"
-
-Delete a customer:
-
-    curl -i -X DELETE http://localhost:8080/api/customers/1
-
-## Customer Statistics
-
-Partner contribution by student **78453**:
-
-```powershell
-Invoke-RestMethod -Uri 'http://localhost:8080/api/customers/statistics' -Method Get
+```bash
+curl -X POST http://localhost:8080/api/customers \
+-H "Content-Type: application/json" \
+-d '{"name":"Test Customer","email":"test@example.com"}'
 ```
 
-Returns **HTTP 200 OK** with JSON (example for an empty database):
+Example response:
 
 ```json
 {
-  "totalCustomers": 0,
-  "contributorStudentId": "78453"
+  "id": 1,
+  "name": "Test Customer",
+  "email": "test@example.com"
 }
 ```
 
-`totalCustomers` is calculated from the application database on every request
-and reflects customer creation and deletion. `contributorStudentId` is a string.
+## Persistent Storage
 
-## HTTP Status Codes
+Customer records are stored in a file-based H2 database.
 
-- 200 OK
-- 201 Created
-- 204 No Content
-- 400 Bad Request
-- 404 Not Found
+Data remains available after restarting the application.
 
-## Testing Documentation
+Local database files are excluded from Git.
 
-REST API test screenshots are available in the doc directory.
+## Testing
 
-## Team Collaboration
+Run automated tests:
 
-- Partner Student ID: 78453
-- Incoming Pull Request: Pending
-- Outgoing Pull Request: Pending
-- Statistics endpoint: Implemented by partner 78453 at `GET /api/customers/statistics`
+```bash
+./mvnw test
+```
+
+Automated tests use a separate in-memory H2 database.
+
+Verified results:
+
+- Automated tests: 3 passed
+- Failures: 0
+- Errors: 0
+- Manual REST API checks: 10 passed
+- Database persistence after restart: passed
+
+## Screenshots
+
+Final application screenshots will be added after team integration.
+
+## Team Contributions
+
+### Mustafa Asim Bal (70209)
+
+- Project repository preparation
+- Persistent H2 database configuration
+- Isolated test database configuration
+- REST API testing
+- Architecture documentation
+
+### Fortune Chibueze Opara (78453)
+
+- Statistics endpoint inherited from the previous project
+- New semester project contribution in progress
+
+## Collaboration
+
+Team collaboration is managed through Git branches,
+commits and Pull Requests.
+
+Pull Requests:
+https://github.com/vistula-team-project-70209/Semester-Project/pulls
+
+## Project Repository
+
+https://github.com/vistula-team-project-70209/Semester-Project
+
+## Deployment
+
+The application can be reproduced locally using
+the installation instructions above.
+
