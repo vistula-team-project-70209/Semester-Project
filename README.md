@@ -1,18 +1,18 @@
 # Customer Management System - Semester Project
 
-## Team Members
+## Student Information
 
 - Mustafa Asim Bal - Student ID: 70209
-- Fortune Chibueze Opara - Student ID: 78453
+
 
 University: Vistula University
 
 ## Project Overview
 
 This project is a web-based Customer Management System
-developed as a semester team project.
+developed for the Semester Project assignment.
 
-It extends our previous First Java CRUD REST API application
+It extends the previous First Java CRUD REST API application
 with persistent database storage and improved testing.
 
 ## Features
@@ -21,8 +21,8 @@ with persistent database storage and improved testing.
 - View customer records
 - Update customer information
 - Delete customer records
-- Search customers by name through the REST API
-- Customer statistics
+- Search customers by name through the web interface and REST API
+- Dynamic total customer count displayed on the web interface
 - Input validation
 - Persistent database storage
 - Automated testing
@@ -134,9 +134,9 @@ Verified results:
 
 ## Screenshots
 
-Final application screenshots will be added after team integration.
+Application and testing screenshots are provided in the doc directory.
 
-## Team Contributions
+## Project Contributions
 
 ### Mustafa Asim Bal (70209)
 
@@ -144,17 +144,24 @@ Final application screenshots will be added after team integration.
 - Persistent H2 database configuration
 - Isolated test database configuration
 - REST API testing
+- Customer search interface
+- Dynamic customer count interface
 - Architecture documentation
+- Project documentation and final testing
 
-### Fortune Chibueze Opara (78453)
+### Previous Project Attribution
 
-- Statistics endpoint inherited from the previous project
-- New semester project contribution in progress
+The application extends an earlier Java CRUD REST project.
+The inherited statistics endpoint was contributed by
+Fortune Chibueze Opara (78453) during that earlier assignment.
 
-## Collaboration
+The new semester project changes were completed individually.
+Approval for individual submission has been requested.
 
-Team collaboration is managed through Git branches,
-commits and Pull Requests.
+## Version Control
+
+Development is documented through Git commits,
+feature branches and Pull Requests.
 
 Pull Requests:
 https://github.com/vistula-team-project-70209/Semester-Project/pulls

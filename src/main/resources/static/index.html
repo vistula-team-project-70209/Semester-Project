@@ -54,7 +54,7 @@
 <body>
 <div class="container">
     <h1>Customer Management System</h1>
-    <p>Semester Team Project - 70209 & 78453</p>
+    <p>Semester Project - Mustafa Asim Bal (70209)</p>
 
     <h2>Add / Update Customer</h2>
     <form id="customerForm">
@@ -68,6 +68,10 @@
     <p id="message"></p>
 
     <h2>Customer List</h2>
+    <p><strong>Total Customers: <span id="totalCustomers">-</span></strong></p>
+    <input id="searchName" placeholder="Search by name">
+    <button onclick="loadCustomers()">Search</button>
+    <button onclick="clearSearch()">Show All</button>
     <table>
         <thead>
             <tr>
@@ -87,9 +91,12 @@ let customers = [];
 
 async function loadCustomers() {
     try {
-        const response = await fetch(api);
+        const search = document.getElementById('searchName').value.trim();
+        const url = search ? api + '?name=' + encodeURIComponent(search) : api;
+        const response = await fetch(url);
         if (!response.ok) throw new Error('Cannot load customers');
         customers = await response.json();
+        await loadStatistics();
 
         const table = document.getElementById('customerTable');
         table.replaceChildren();
@@ -149,6 +156,22 @@ document.getElementById('customerForm').onsubmit = async event => {
         showMessage(error.message);
     }
 };
+
+async function loadStatistics() {
+    try {
+        const response = await fetch(api + '/statistics');
+        if (!response.ok) throw new Error('Statistics unavailable');
+        const data = await response.json();
+        document.getElementById('totalCustomers').textContent = data.totalCustomers;
+    } catch (error) {
+        document.getElementById('totalCustomers').textContent = 'Unavailable';
+    }
+}
+
+function clearSearch() {
+    document.getElementById('searchName').value = '';
+    loadCustomers();
+}
 
 function editCustomer(id) {
     const customer = customers.find(s => s.id === id);
