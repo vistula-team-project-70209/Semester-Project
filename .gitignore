@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local database files
+/data/
+
+# macOS files
+.DS_Store
